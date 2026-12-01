@@ -1,0 +1,1315 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+<title>Steak N Bake Grill & Oven</title> 
+
+<style> 
+
+*{ 
+margin:0; 
+padding:0; 
+box-sizing:border-box; 
+} 
+
+:root{ 
+--green:#123d2a; 
+--dark-green:#092719; 
+--brass:#c5a15a; 
+--light-brass:#dfc27b; 
+--cream:#f6f3ea; 
+--white:#ffffff; 
+} 
+
+html{ 
+scroll-behavior:smooth; 
+} 
+
+body{ 
+font-family:Arial,Helvetica,sans-serif; 
+background:var(--cream); 
+color:#24352c; 
+line-height:1.6; 
+} 
+
+a{ 
+text-decoration:none; 
+} 
+
+header{ 
+background:var(--green); 
+position:sticky; 
+top:0; 
+z-index:1000; 
+border-bottom:2px solid var(--brass); 
+} 
+
+.navbar{ 
+max-width:1250px; 
+margin:auto; 
+padding:18px 25px; 
+display:flex; 
+justify-content:space-between; 
+align-items:center; 
+} 
+
+.logo{ 
+font-size:28px; 
+font-weight:bold; 
+color:var(--brass); 
+font-family:Georgia,serif; 
+white-space:nowrap; 
+} 
+
+.logo span{ 
+color:white; 
+} 
+
+nav{ 
+display:flex; 
+align-items:center; 
+gap:18px; 
+} 
+
+nav a{ 
+color:white; 
+transition:.3s; 
+} 
+
+nav a:hover{ 
+color:var(--brass); 
+} 
+
+.book-btn{ 
+background:var(--brass); 
+color:var(--dark-green); 
+padding:10px 18px; 
+border-radius:5px; 
+font-weight:bold; 
+} 
+
+.book-btn:hover{ 
+background:var(--light-brass); 
+} 
+
+/* HERO */ 
+
+.hero{ 
+height:90vh; 
+
+background: 
+linear-gradient( 
+rgba(0,0,0,.65), 
+rgba(0,0,0,.65) 
+), 
+url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80"); 
+
+background-size:cover; 
+background-position:center; 
+
+display:flex; 
+justify-content:center; 
+align-items:center; 
+
+text-align:center; 
+color:white; 
+
+padding:20px; 
+} 
+
+.hero-content{ 
+max-width:800px; 
+} 
+
+.hero-small{ 
+letter-spacing:3px; 
+text-transform:uppercase; 
+color:var(--light-brass); 
+} 
+
+.hero h1{ 
+font-size:clamp(3rem,8vw,6rem); 
+margin:15px 0; 
+font-family:Georgia,serif; 
+} 
+
+.hero h1 span{ 
+color:var(--brass); 
+} 
+
+.hero p{ 
+margin-bottom:30px; 
+font-size:1.1rem; 
+} 
+
+.hero-buttons{ 
+display:flex; 
+justify-content:center; 
+flex-wrap:wrap; 
+gap:15px; 
+} 
+
+.btn{ 
+padding:14px 30px; 
+border-radius:5px; 
+font-weight:bold; 
+} 
+
+.btn-primary{ 
+background:var(--brass); 
+color:var(--dark-green); 
+} 
+
+.btn-primary:hover{ 
+background:var(--light-brass); 
+} 
+
+.btn-secondary{ 
+border:2px solid white; 
+color:white; 
+} 
+
+.btn-secondary:hover{ 
+background:white; 
+color:var(--green); 
+} 
+
+/* SECTION TITLES */ 
+
+section h2{ 
+text-align:center; 
+color:var(--green); 
+margin-bottom:40px; 
+font-size:2.8rem; 
+} 
+
+/* MENU */ 
+
+.menu{ 
+padding:80px 20px; 
+} 
+
+.menu-container{ 
+max-width:1200px; 
+margin:auto; 
+
+display:grid; 
+
+grid-template-columns: 
+repeat(auto-fit,minmax(280px,1fr)); 
+
+gap:25px; 
+} 
+
+.menu-card{ 
+background:white; 
+border-radius:10px; 
+overflow:hidden; 
+
+box-shadow: 
+0 4px 12px rgba(0,0,0,.1); 
+
+transition:.3s; 
+} 
+
+.menu-card:hover{ 
+transform:translateY(-8px); 
+
+box-shadow: 
+0 10px 25px rgba(0,0,0,.15); 
+} 
+
+.menu-card img{ 
+width:100%; 
+height:220px; 
+object-fit:cover; 
+} 
+
+.menu-info{ 
+padding:20px; 
+} 
+
+.menu-info h3{ 
+color:var(--green); 
+margin-bottom:8px; 
+} 
+
+.ingredients{ 
+margin-top:12px; 
+font-size:.95rem; 
+color:#555; 
+} 
+
+.ingredients strong{ 
+color:var(--green); 
+} 
+
+.calories{ 
+display:block; 
+color:#555; 
+margin-top:10px; 
+font-size:.95rem; 
+font-weight:bold; 
+} 
+
+.price{ 
+display:block; 
+color:var(--brass); 
+margin-top:10px; 
+font-size:1.3rem; 
+font-weight:bold; 
+} 
+
+/* CALORIE CALCULATOR */ 
+
+.calorie-calculator{ 
+padding:80px 20px; 
+background:var(--green); 
+color:white; 
+text-align:center; 
+} 
+
+.calorie-calculator h2{ 
+color:var(--light-brass); 
+margin-bottom:15px; 
+} 
+
+.calculator-intro{ 
+margin-bottom:35px; 
+color:white; 
+} 
+
+.calculator-box{ 
+max-width:700px; 
+margin:auto; 
+background:white; 
+color:#24352c; 
+padding:30px; 
+border-radius:12px; 
+
+box-shadow: 
+0 8px 25px rgba(0,0,0,.2); 
+} 
+
+.food-row{ 
+display:flex; 
+justify-content:space-between; 
+align-items:center; 
+gap:20px; 
+padding:15px 0; 
+border-bottom:1px solid #ddd; 
+} 
+
+.food-row label{ 
+font-weight:bold; 
+text-align:left; 
+} 
+
+.food-row small{ 
+display:block; 
+color:#777; 
+font-weight:normal; 
+margin-top:3px; 
+} 
+
+.food-row select{ 
+width:90px; 
+padding:9px; 
+border:1px solid #ccc; 
+border-radius:5px; 
+font-size:1rem; 
+background:white; 
+} 
+
+.calculate-btn{ 
+width:100%; 
+margin-top:25px; 
+padding:14px; 
+background:var(--brass); 
+color:var(--dark-green); 
+border:none; 
+border-radius:6px; 
+font-size:1rem; 
+font-weight:bold; 
+cursor:pointer; 
+transition:.3s; 
+} 
+
+.calculate-btn:hover{ 
+background:var(--light-brass); 
+} 
+
+.reset-btn{ 
+width:100%; 
+margin-top:10px; 
+padding:12px; 
+background:#eee; 
+color:#333; 
+border:none; 
+border-radius:6px; 
+font-size:1rem; 
+font-weight:bold; 
+cursor:pointer; 
+} 
+
+.reset-btn:hover{ 
+background:#ddd; 
+} 
+
+.calorie-result{ 
+margin-top:25px; 
+padding:20px; 
+background:var(--cream); 
+color:var(--green); 
+border-radius:8px; 
+font-size:1.4rem; 
+font-weight:bold; 
+} 
+
+.calorie-note{ 
+margin-top:15px; 
+font-size:.85rem; 
+color:#777; 
+} 
+
+/* RECIPES */ 
+
+.recipes{ 
+padding:80px 20px; 
+background:white; 
+} 
+
+.recipe-container{ 
+max-width:1100px; 
+margin:auto; 
+display:grid; 
+
+grid-template-columns: 
+repeat(auto-fit,minmax(280px,1fr)); 
+
+gap:25px; 
+} 
+
+.recipe-card{ 
+background:var(--cream); 
+padding:25px; 
+border-left:5px solid var(--brass); 
+border-radius:8px; 
+
+box-shadow: 
+0 4px 10px rgba(0,0,0,.08); 
+} 
+
+/* REVIEWS */ 
+
+.reviews{ 
+padding:80px 20px; 
+} 
+
+.review-container{ 
+max-width:1100px; 
+margin:auto; 
+display:grid; 
+
+grid-template-columns: 
+repeat(auto-fit,minmax(280px,1fr)); 
+
+gap:25px; 
+} 
+
+.review{ 
+background:white; 
+padding:25px; 
+border-radius:10px; 
+
+box-shadow: 
+0 4px 10px rgba(0,0,0,.1); 
+} 
+
+.review h4{ 
+color:var(--green); 
+margin-top:10px; 
+} 
+
+/* ABOUT */ 
+
+.about{ 
+padding:80px 20px; 
+text-align:center; 
+} 
+
+.about p{ 
+max-width:800px; 
+margin:auto; 
+} 
+
+/* CONTACT */ 
+
+.contact{ 
+background:white; 
+padding:80px 20px; 
+text-align:center; 
+} 
+
+.contact p{ 
+margin:10px 0; 
+} 
+
+/* FOOTER */ 
+
+footer{ 
+text-align:center; 
+padding:25px; 
+background:var(--green); 
+color:white; 
+} 
+
+/* MOBILE */ 
+
+@media(max-width:900px){ 
+
+.navbar{ 
+flex-direction:column; 
+gap:15px; 
+} 
+
+nav{ 
+flex-wrap:wrap; 
+justify-content:center; 
+gap:12px; 
+} 
+
+} 
+
+@media(max-width:600px){ 
+
+.hero{ 
+height:auto; 
+padding:120px 20px; 
+} 
+
+.hero h1{ 
+font-size:3.5rem; 
+} 
+
+.food-row{ 
+gap:10px; 
+} 
+
+.food-row label{ 
+font-size:.9rem; 
+} 
+
+.calculator-box{ 
+padding:20px; 
+} 
+
+} 
+
+</style> 
+
+</head> 
+
+<body> 
+
+<!-- HEADER --> 
+
+<header> 
+
+<div class="navbar"> 
+
+<div class="logo"> 
+STEAK <span>N BAKE</span> 
+</div> 
+
+<nav> 
+
+<a href="#">Home</a> 
+
+<a href="#menu"> 
+Menu 
+</a> 
+
+<a href="#calculator"> 
+Calories 
+</a> 
+
+<a href="#recipes"> 
+Recipes 
+</a> 
+
+<a href="#reviews"> 
+Reviews 
+</a> 
+
+<a href="#about"> 
+About 
+</a> 
+
+<a href="#contact"> 
+Contact 
+</a> 
+
+<a 
+href="#contact" 
+class="book-btn" 
+> 
+Book Table 
+</a> 
+
+</nav> 
+
+</div> 
+
+</header> 
+
+<!-- HERO --> 
+
+<section class="hero"> 
+
+<div class="hero-content"> 
+
+<div class="hero-small"> 
+Premium Steaks & Oven Classics 
+</div> 
+
+<h1> 
+Steak <span>N Bake</span> 
+</h1> 
+
+<p> 
+Experience perfectly grilled steaks, oven-baked 
+favourites, delicious sides and unforgettable flavours. 
+</p> 
+
+<div class="hero-buttons"> 
+
+<a 
+href="#menu" 
+class="btn btn-primary" 
+> 
+View Menu 
+</a> 
+
+<a 
+href="#calculator" 
+class="btn btn-secondary" 
+> 
+Calculate Calories 
+</a> 
+
+</div> 
+
+</div> 
+
+</section> 
+
+<!-- MENU --> 
+
+<section 
+class="menu" 
+id="menu" 
+> 
+
+<h2> 
+Our Menu 
+</h2> 
+
+<div class="menu-container"> 
+
+<!-- RIBEYE --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
+alt="Ribeye Steak" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+Ribeye Steak 
+</h3> 
+
+<p> 
+Grilled ribeye steak with chips and salad. 
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Ribeye beef, potatoes, lettuce, tomatoes, 
+garlic, butter, olive oil, herbs and black pepper.
+</p> 
+
+<span class="calories"> 
+🔥 850 kcal 
+</span> 
+
+<span class="price"> 
+£18.99 
+</span> 
+
+</div> 
+
+</div> 
+
+<!-- SIRLOIN --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" 
+alt="Sirloin Steak" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+Sirloin Steak 
+</h3> 
+
+<p> 
+Premium sirloin cooked to perfection. 
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Sirloin beef, garlic, butter, rosemary, 
+thyme, olive oil, salt and black pepper. 
+</p> 
+
+<span class="calories"> 
+🔥 720 kcal 
+</span> 
+
+<span class="price"> 
+£16.99 
+</span> 
+
+</div> 
+
+</div> 
+
+<!-- BBQ CHICKEN --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" 
+alt="BBQ Chicken" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+BBQ Chicken 
+</h3> 
+
+<p> 
+Oven-baked chicken glazed with BBQ sauce. 
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Chicken breast, BBQ sauce, garlic, paprika, 
+honey, olive oil, black pepper and herbs. 
+</p> 
+
+<span class="calories"> 
+🔥 650 kcal 
+</span> 
+
+<span class="price"> 
+£12.99 
+</span> 
+
+</div> 
+
+</div> 
+
+<!-- LOADED FRIES --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80" 
+alt="Loaded Fries" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+Loaded Fries 
+</h3> 
+
+<p> 
+Crispy fries topped with cheese and beef bites.
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Potatoes, beef strips, cheddar cheese, 
+spring onions, BBQ sauce and garlic mayo. 
+</p> 
+
+<span class="calories"> 
+🔥 680 kcal 
+</span> 
+
+<span class="price"> 
+£9.99 
+</span> 
+
+</div> 
+
+</div> 
+
+<!-- CHICKEN WINGS --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80" 
+alt="BBQ Chicken Wings" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+BBQ Chicken Wings 
+</h3> 
+
+<p> 
+Crispy chicken wings coated in smoky BBQ sauce.
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Chicken wings, BBQ sauce, honey, garlic, 
+paprika, black pepper and herbs. 
+</p> 
+
+<span class="calories"> 
+🔥 590 kcal 
+</span> 
+
+<span class="price"> 
+£10.99 
+</span> 
+
+</div> 
+
+</div> 
+
+<!-- GARLIC BREAD --> 
+
+<div class="menu-card"> 
+
+<img 
+src="https://images.unsplash.com/photo-1573140401552-3fab0b24306f?auto=format&fit=crop&w=800&q=80" 
+alt="Garlic Bread" 
+> 
+
+<div class="menu-info"> 
+
+<h3> 
+Garlic Bread 
+</h3> 
+
+<p> 
+Freshly baked bread with garlic butter and herbs.
+</p> 
+
+<p class="ingredients"> 
+<strong>Ingredients:</strong> 
+Bread, butter, garlic, parsley, 
+oregano and mozzarella cheese. 
+</p> 
+
+<span class="calories"> 
+🔥 420 kcal 
+</span> 
+
+<span class="price"> 
+£5.99 
+</span> 
+
+</div> 
+
+</div> 
+
+</div> 
+
+</section> 
+
+<!-- CALORIE CALCULATOR --> 
+
+<section 
+class="calorie-calculator" 
+id="calculator" 
+> 
+
+<h2> 
+Calorie Calculator 
+</h2> 
+
+<p class="calculator-intro"> 
+Select the quantity of each meal to calculate
+your total calories. 
+</p> 
+
+<div class="calculator-box"> 
+
+<!-- RIBEYE --> 
+
+<div class="food-row"> 
+
+<label for="ribeye"> 
+
+🥩 Ribeye Steak 
+
+<small> 
+850 kcal each 
+</small> 
+
+</label> 
+
+<select id="ribeye"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- SIRLOIN --> 
+
+<div class="food-row"> 
+
+<label for="sirloin"> 
+
+🥩 Sirloin Steak 
+
+<small> 
+720 kcal each 
+</small> 
+
+</label> 
+
+<select id="sirloin"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- BBQ CHICKEN --> 
+
+<div class="food-row"> 
+
+<label for="chicken"> 
+
+🍗 BBQ Chicken 
+
+<small> 
+650 kcal each 
+</small> 
+
+</label> 
+
+<select id="chicken"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- LOADED FRIES --> 
+
+<div class="food-row"> 
+
+<label for="fries"> 
+
+🍟 Loaded Fries 
+
+<small> 
+680 kcal each 
+</small> 
+
+</label> 
+
+<select id="fries"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- CHICKEN WINGS --> 
+
+<div class="food-row"> 
+
+<label for="wings"> 
+
+🍗 BBQ Chicken Wings 
+
+<small> 
+590 kcal each 
+</small> 
+
+</label> 
+
+<select id="wings"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- GARLIC BREAD --> 
+
+<div class="food-row"> 
+
+<label for="garlicbread"> 
+
+🥖 Garlic Bread 
+
+<small> 
+420 kcal each 
+</small> 
+
+</label> 
+
+<select id="garlicbread"> 
+
+<option value="0">0</option> 
+<option value="1">1</option> 
+<option value="2">2</option> 
+<option value="3">3</option> 
+<option value="4">4</option> 
+
+</select> 
+
+</div> 
+
+<!-- CALCULATE --> 
+
+<button 
+onclick="calculateCalories()" 
+class="calculate-btn" 
+> 
+Calculate Calories 
+</button> 
+
+<!-- RESET --> 
+
+<button 
+onclick="resetCalculator()" 
+class="reset-btn" 
+> 
+Reset 
+</button> 
+
+<!-- RESULT --> 
+
+<div 
+class="calorie-result" 
+id="calorieResult" 
+> 
+Total Calories: 0 kcal 
+</div> 
+
+<p class="calorie-note"> 
+Calorie values shown are estimates for demonstration 
+and may vary depending on portion size and preparation.
+</p> 
+
+</div> 
+
+</section> 
+
+<!-- RECIPES --> 
+
+<section 
+class="recipes" 
+id="recipes" 
+> 
+
+<h2> 
+Chef's Signature Recipes 
+</h2> 
+
+<div class="recipe-container"> 
+
+<div class="recipe-card"> 
+
+<h3> 
+🔥 Ribeye Steak Special 
+</h3> 
+
+<p> 
+Prime ribeye seasoned with garlic butter 
+and herbs. 
+</p> 
+
+</div> 
+
+<div class="recipe-card"> 
+
+<h3> 
+🍗 BBQ Chicken Bake 
+</h3> 
+
+<p> 
+Slow baked chicken marinated in smoky 
+BBQ sauce. 
+</p> 
+
+</div> 
+
+<div class="recipe-card"> 
+
+<h3> 
+🍟 Loaded Fries 
+</h3> 
+
+<p> 
+Crispy fries topped with cheese and 
+beef bites. 
+</p> 
+
+</div> 
+
+</div> 
+
+</section> 
+
+<!-- REVIEWS --> 
+
+<section 
+class="reviews" 
+id="reviews" 
+> 
+
+<h2> 
+Customer Reviews 
+</h2> 
+
+<div class="review-container"> 
+
+<div class="review"> 
+
+⭐⭐⭐⭐⭐ 
+
+<p> 
+Amazing steaks and incredible service. 
+</p> 
+
+<h4> 
+Sarah M. 
+</h4> 
+
+</div> 
+
+<div class="review"> 
+
+⭐⭐⭐⭐⭐ 
+
+<p> 
+Best steak restaurant I've visited 
+in Bradford. 
+</p> 
+
+<h4> 
+James T. 
+</h4> 
+
+</div> 
+
+<div class="review"> 
+
+⭐⭐⭐⭐⭐ 
+
+<p> 
+Delicious food and beautiful atmosphere. 
+</p> 
+
+<h4> 
+Emma R. 
+</h4> 
+
+</div> 
+
+</div> 
+
+</section> 
+
+<!-- ABOUT --> 
+
+<section 
+class="about" 
+id="about" 
+> 
+
+<h2> 
+About Us 
+</h2> 
+
+<p> 
+At Steak N Bake, we combine premium ingredients,
+expert grilling and traditional oven baking to create
+an unforgettable dining experience. 
+</p> 
+
+</section> 
+
+<!-- CONTACT --> 
+
+<section 
+class="contact" 
+id="contact" 
+> 
+
+<h2> 
+Contact Us 
+</h2> 
+
+<p> 
+📍 Bradford, United Kingdom 
+</p> 
+
+<p> 
+📞 07908 892193 
+</p> 
+
+<p> 
+✉️ info@steaknbake.co.uk 
+</p> 
+
+<br> 
+
+<a 
+href="https://maps.google.com" 
+target="_blank" 
+class="btn btn-primary" 
+> 
+Find Us On Map 
+</a> 
+
+</section> 
+
+<!-- FOOTER --> 
+
+<footer> 
+
+<p> 
+© 2026 Steak N Bake Grill & Oven. 
+All Rights Reserved. 
+</p> 
+
+</footer> 
+
+<!-- JAVASCRIPT --> 
+
+<script> 
+
+function calculateCalories(){ 
+
+const ribeye = 
+Number(document.getElementById("ribeye").value) * 850; 
+
+const sirloin = 
+Number(document.getElementById("sirloin").value) * 720; 
+
+const chicken = 
+Number(document.getElementById("chicken").value) * 650; 
+
+const fries = 
+Number(document.getElementById("fries").value) * 680; 
+
+const wings = 
+Number(document.getElementById("wings").value) * 590; 
+
+const garlicbread = 
+Number(document.getElementById("garlicbread").value) * 420; 
+
+
+const totalCalories = 
+ribeye + 
+sirloin + 
+chicken + 
+fries + 
+wings + 
+garlicbread; 
+
+
+// IF/ELSE 
+if (totalCalories > 2000) { 
+alert("This meal is high in calories."); 
+} else { 
+alert("This meal is within the calorie limit."); 
+} 
+
+
+// LOOP 
+for (let i = 1; i <= 6; i++) { 
+console.log("Checking food item " + i); 
+} 
+
+
+document.getElementById("calorieResult").innerHTML = 
+"🔥 Total Calories: " + totalCalories + " kcal"; 
+} 
+
+
+function resetCalculator(){ 
+
+document.getElementById("ribeye").value = "0"; 
+
+document.getElementById("sirloin").value = "0"; 
+
+document.getElementById("chicken").value = "0"; 
+
+document.getElementById("fries").value = "0"; 
+
+document.getElementById("wings").value = "0"; 
+
+document.getElementById("garlicbread").value = "0"; 
+
+
+document.getElementById("calorieResult").innerHTML = 
+"Total Calories: 0 kcal"; 
+
+} 
+
+</script> 
+
+</body> 
+</html>
